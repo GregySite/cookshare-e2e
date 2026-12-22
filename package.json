@@ -1,0 +1,15 @@
+{
+  "name": "cookshare-e2e",
+  "version": "1.0.0",
+  "description": "End-to-end UI tests for CookShare (cookshare.lovable.app) with Playwright",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:desktop": "playwright test --project=desktop-chrome",
+    "test:mobile": "playwright test --project=mobile-iphone",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
