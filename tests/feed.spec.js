@@ -31,6 +31,18 @@ test.describe('Feed', () => {
     for (let i = 0; i < count; i++) {
       await expect(cards.nth(i)).toContainText('Dessert');
     }
+  }
+      
+      test('"Plats" filter shows only main dishes', async ({ page }) => {
+    await openFeed(page);
+    await page.getByRole('button', { name: 'Plats', exact: true }).click();
+
+    const cards = recipeCards(page);
+    await expect(cards.first()).toBeVisible();
+    const count = await cards.count();
+    for (let i = 0; i < count; i++) {
+      await expect(cards.nth(i)).toContainText('Plat');
+    }
   });
 
   test('"Tout" brings back every recipe after a filter', async ({ page }) => {
