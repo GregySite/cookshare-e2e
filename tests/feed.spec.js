@@ -15,8 +15,9 @@ test.describe('Feed', () => {
     for (const name of ['Tout', 'Entrées', 'Plats', 'Desserts']) {
       await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
     }
+    // Diet buttons carry an icon next to the label, so match on the label only
     for (const name of ['Casher', 'Sans gluten', 'Végétarien', 'Vegan', 'Sans lactose']) {
-      await expect(page.getByRole('button', { name, exact: true }).first()).toBeVisible();
+      await expect(page.getByRole('button', { name: new RegExp(`^\\W*${name}$`) }).first()).toBeVisible();
     }
   });
 

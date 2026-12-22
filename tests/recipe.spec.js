@@ -24,6 +24,9 @@ test.describe('Recipe page', () => {
   test('page title matches the recipe name', async ({ page }) => {
     await openFeed(page);
     await recipeCards(page).first().click();
+    // Wait for the recipe page, otherwise the feed's own heading is read
+    await expect(page).toHaveURL(/\/recettes\//);
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('Le Feed');
 
     const name = (await page.getByRole('heading', { level: 1 }).innerText()).trim();
     await expect(page).toHaveTitle(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
