@@ -31,7 +31,7 @@ test.describe('Feed', () => {
     for (let i = 0; i < count; i++) {
       await expect(cards.nth(i)).toContainText('Dessert');
     }
-  }
+  });
       
       test('"Plats" filter shows only main dishes', async ({ page }) => {
     await openFeed(page);
